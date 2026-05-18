@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cânone Literário — Antonieta de Barros</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6ef; --dark: #1a0e06; --accent: #b5692a; --accent-light: #d4884e;
+    --gold: #c9973d; --muted: #7a5c3e; --border: #e4d0b4; --white: #ffffff; --card: #fff9f2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--dark); }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    background: rgba(26,14,6,0.97); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; border-bottom: 1px solid rgba(201,151,61,0.3);
+  }
+  .nav-logo { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.1rem; padding: 18px 0; text-decoration: none; }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; padding: 10px 14px; border-radius: 6px; font-size: 0.87rem; font-weight: 500; transition: all 0.25s; }
+  .nav-links a:hover, .nav-links a.active { background: rgba(201,151,61,0.15); color: var(--gold); }
+
+  /* HERO com tensão visual */
+  .page-hero {
+    background: #0d0806;
+    padding: 130px 5% 90px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,151,61,0.02) 60px, rgba(201,151,61,0.02) 61px),
+                repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,151,61,0.02) 60px, rgba(201,151,61,0.02) 61px);
+  }
+  .page-hero .overline { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; display: block; position: relative; }
+  .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3.8rem); color: white; margin-bottom: 24px; position: relative; line-height: 1.15; }
+  .page-hero h1 em { color: var(--gold); font-style: normal; }
+  .page-hero .lead { color: rgba(255,255,255,0.6); font-size: 1.05rem; max-width: 660px; margin: 0 auto; line-height: 1.8; position: relative; }
+
+  .content-wrap { max-width: 1100px; margin: 0 auto; padding: 80px 5%; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 36px; padding-bottom: 14px; border-bottom: 2px solid var(--border); }
+  .section-title span { color: var(--accent); }
+
+  /* O QUE É O CÂNONE */
+  .canone-explainer {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 50px; margin-bottom: 70px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .canone-explainer h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--dark); margin-bottom: 16px; }
+  .canone-explainer p { font-size: 0.93rem; color: var(--muted); line-height: 1.8; margin-bottom: 14px; }
+  .canone-quote {
+    background: var(--dark); border-radius: 16px; padding: 36px;
+    font-family: 'Playfair Display', serif; font-style: italic;
+    color: white; font-size: 1.15rem; line-height: 1.65;
+    border-left: 4px solid var(--gold);
+  }
+  .canone-quote .attr { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-style: normal; color: rgba(255,255,255,0.45); margin-top: 14px; display: block; }
+
+  /* RAZÕES */
+  .razoes { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 70px; }
+  .razao {
+    display: flex; gap: 30px; align-items: flex-start;
+    padding: 36px 0; border-bottom: 1px solid var(--border);
+  }
+  .razao:last-child { border-bottom: none; }
+  .razao-num {
+    flex-shrink: 0; width: 56px; height: 56px;
+    background: var(--accent); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; font-weight: 700;
+  }
+  .razao-body h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 10px; }
+  .razao-body p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
+  .razao-body .tag-razao {
+    display: inline-block; margin-top: 12px;
+    background: rgba(181,105,42,0.12); border: 1px solid rgba(181,105,42,0.3);
+    color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  }
+
+  /* COMPARATIVO */
+  .comparativo { margin-bottom: 70px; }
+  .comp-table { width: 100%; border-collapse: collapse; border-radius: 14px; overflow: hidden; }
+  .comp-table th {
+    background: var(--dark); color: var(--gold);
+    font-family: 'Playfair Display', serif; font-size: 1rem;
+    padding: 18px 24px; text-align: left;
+  }
+  .comp-table td { padding: 16px 24px; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+  .comp-table tr:nth-child(even) td { background: var(--card); }
+  .comp-table tr:nth-child(odd) td { background: var(--white); }
+  .comp-table .yes { color: #1a7f37; font-weight: 600; }
+  .comp-table .no { color: #cf222e; font-weight: 600; }
+  .comp-table .maybe { color: var(--accent); font-weight: 600; }
+
+  /* RESGATE ATUAL */
+  .resgate {
+    background: linear-gradient(135deg, #0d3320, #1a5c38);
+    border-radius: 20px; padding: 50px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    margin-bottom: 60px;
+  }
+  .resgate h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.4rem; margin-bottom: 16px; }
+  .resgate p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.8; margin-bottom: 14px; }
+  .resgate ul { list-style: none; }
+  .resgate ul li { color: rgba(255,255,255,0.75); font-size: 0.9rem; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; gap: 10px; }
+  .resgate ul li::before { content: '✓'; color: #4ade80; flex-shrink: 0; }
+
+  /* REFLEXÃO FINAL */
+  .reflexao {
+    text-align: center; padding: 60px;
+    background: var(--dark); border-radius: 20px; margin-bottom: 20px;
+  }
+  .reflexao h3 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.6rem; margin-bottom: 20px; }
+  .reflexao p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.8; max-width: 700px; margin: 0 auto; }
+
+  footer {
+    background: var(--dark); padding: 50px 5%;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid rgba(201,151,61,0.2);
+  }
+  .footer-brand { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.2rem; }
+  .footer-brand span { display: block; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; width: 100%; text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+  @media (max-width: 768px) {
+    .canone-explainer, .resgate { grid-template-columns: 1fr; }
+    .razao { flex-direction: column; }
+    nav { padding: 0 4%; }
+    .nav-links a { padding: 10px 8px; font-size: 0.78rem; }
+    .comp-table { font-size: 0.8rem; }
+    .comp-table th, .comp-table td { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Antonieta de Barros</a>
+  <div class="nav-links">
+    <a href="index.html">Início</a>
+    <a href="biografia.html">Biografia</a>
+    <a href="obras.html">Obras</a>
+    <a href="politica.html">Política</a>
+    <a href="canone.html" class="active">Cânone Literário</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <span class="overline">Análise crítica</span>
+  <h1>Por que Antonieta ficou<br>à margem do <em>cânone literário</em>?</h1>
+  <p class="lead">Apesar de sua produção intelectual relevante, Antonieta de Barros foi sistematicamente excluída da história oficial da literatura brasileira. Esta página analisa as razões estruturais dessa invisibilidade.</p>
+</div>
+
+<div class="content-wrap">
+
+  <!-- O QUE É O CÂNONE -->
+  <h2 class="section-title">O que é o <span>Cânone Literário</span>?</h2>
+  <div class="canone-explainer">
+    <div>
+      <h3>O cânone como instrumento de poder</h3>
+      <p>O cânone literário é o conjunto de obras e autores considerados "essenciais", "clássicos" ou "representativos" de uma literatura nacional. Ele define quem entra nos livros didáticos, nas universidades e na memória coletiva de um país.</p>
+      <p>Mas o cânone não é neutro. Ele é construído por pessoas em posições de poder — críticos, editores, professores universitários, academias literárias — e reflete os preconceitos e hierarquias da sociedade: tende a privilegiar homens, brancos, das classes altas e dos centros culturais (Rio de Janeiro e São Paulo).</p>
+      <p>Autoras como Antonieta de Barros são excluídas não por falta de qualidade literária, mas porque o sistema que define o "bom" e o "importante" foi construído para não reconhecê-las.</p>
+    </div>
+    <div class="canone-quote">
+      "O cânone literário é sempre o reflexo das relações de poder de uma sociedade. Incluir é uma escolha política tanto quanto excluir."
+      <span class="attr">— Teoria literária contemporânea (Stuart Hall, Terry Eagleton)</span>
+    </div>
+  </div>
+
+  <!-- RAZÕES DA EXCLUSÃO -->
+  <h2 class="section-title">As razões da <span>exclusão de Antonieta</span></h2>
+  <div class="razoes">
+
+    <div class="razao">
+      <div class="razao-num">1</div>
+      <div class="razao-body">
+        <h3>Racismo estrutural na literatura brasileira</h3>
+        <p>O Brasil do século XX era profundamente racista — e a crítica literária, as editoras e as academias literárias não eram exceções. O espaço de reconhecimento intelectual e literário era majoritariamente reservado a homens brancos. Escritoras negras, mesmo de talento inegável como Antonieta, eram sistematicamente ignoradas, preteridas nas publicações e ausentes das antologias literárias que definem o cânone. O racismo não era apenas individual, mas estrutural: as próprias instituições literárias foram construídas sobre a exclusão de pessoas negras.</p>
+        <span class="tag-razao">Racismo estrutural</span>
+      </div>
+    </div>
+
+    <div class="razao">
+      <div class="razao-num">2</div>
+      <div class="razao-body">
+        <h3>Sexismo e o silenciamento das vozes femininas</h3>
+        <p>No Brasil modernista e na primeira metade do século XX, as mulheres escritoras enfrentavam um duplo preconceito: eram consideradas incapazes de produzir literatura "séria" e suas obras eram frequentemente classificadas como literatura "menor", "doméstica" ou "sentimental". Antonieta utilizava o pseudônimo "Maria da Ilha" justamente porque escrever como mulher abria menos portas do que escrever como homem. O sexismo sistematicamente silenciou vozes femininas, e as poucas que conseguiram reconhecimento geralmente eram brancas e de classes mais privilegiadas.</p>
+        <span class="tag-razao">Sexismo</span>
+      </div>
+    </div>
+
+    <div class="razao">
+      <div class="razao-num">3</div>
+      <div class="razao-body">
+        <h3>Origem regional: fora dos centros culturais do país</h3>
+        <p>O mapa literário brasileiro historicamente girava em torno do Rio de Janeiro e, em menor medida, de São Paulo. Escritores de outras regiões tinham dificuldades enormes de acesso às editoras, às revistas literárias influentes, às rodas de intelectuais e aos críticos que definiam o cânone. Florianópolis, cidade de origem de Antonieta, estava completamente fora desse circuito. Sua produção literária circulava localmente, em jornais catarinenses, sem o alcance nacional que teria sido necessário para conquistar reconhecimento crítico amplo.</p>
+        <span class="tag-razao">Marginalização regional</span>
+      </div>
+    </div>
+
+    <div class="razao">
+      <div class="razao-num">4</div>
+      <div class="razao-body">
+        <h3>O gênero da crônica como "literatura menor"</h3>
+        <p>Antonieta escrevia principalmente crônicas — textos curtos publicados em jornais. A crítica literária brasileira tradicional sempre considerou a crônica um gênero "menor" em relação ao romance, à poesia épica ou ao ensaio filosófico longo. Essa hierarquia de gêneros literários prejudicou sistematicamente escritores que trabalhavam com a crônica, o conto jornalístico e formas breves, frequentemente os únicos formatos acessíveis a quem precisava conciliar a escrita com outras atividades — como era o caso de Antonieta, que era professora e depois deputada.</p>
+        <span class="tag-razao">Hierarquia de gêneros literários</span>
+      </div>
+    </div>
+
+    <div class="razao">
+      <div class="razao-num">5</div>
+      <div class="razao-body">
+        <h3>O pseudônimo e a dispersão da autoria</h3>
+        <p>O uso do pseudônimo "Maria da Ilha" foi estratégico para que Antonieta fosse levada mais a sério em um mundo dominado por homens. Mas esse recurso teve um efeito paradoxal: dispersou sua produção. Muitos textos publicados sob o pseudônimo não foram reatribuídos a ela posteriormente, fragmentando seu legado literário. Quando pesquisadores tentaram reconstituir sua obra completa, encontraram uma produção dispersa em jornais, sem catalogação sistemática — invisibilidade que o pseudônimo acabou aprofundando.</p>
+        <span class="tag-razao">Dispersão da autoria</span>
+      </div>
+    </div>
+
+    <div class="razao">
+      <div class="razao-num">6</div>
+      <div class="razao-body">
+        <h3>Falta de apoio editorial e institucional</h3>
+        <p>As editoras brasileiras do período publicavam preferencialmente autores que já tinham prestígio social e acesso às redes de influência literária. Antonieta publicou um único livro (<em>Farrapos de Ideias</em>, 1937) — sendo impossível consolidar uma carreira literária robusta com apenas uma publicação. Sem o respaldo de uma editora de prestígio nacional, sem pertencer às academias literárias (como a ABL, fundada exclusivamente por homens) e sem a rede de influência que seus colegas masculinos possuíam, seu trabalho literário nunca ganhou a visibilidade necessária.</p>
+        <span class="tag-razao">Exclusão institucional</span>
+      </div>
+    </div>
+
+    <div class="razao">
+      <div class="razao-num">7</div>
+      <div class="razao-body">
+        <h3>A política como "eclipsadora" da literatura</h3>
+        <p>O reconhecimento histórico de Antonieta ficou concentrado em sua conquista política — ser a primeira mulher negra deputada estadual no Brasil. Embora seja um legado fundamental, esse destaque histórico acabou "eclipsando" sua produção literária: ela passou a ser lembrada como política, não como escritora. Ironicamente, sua maior conquista social absorveu e invisibilizou sua produção intelectual e literária, que ficou em segundo plano tanto na memória popular quanto nos estudos acadêmicos.</p>
+        <span class="tag-razao">Redução identitária</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COMPARATIVO -->
+  <h2 class="section-title">Antonieta e seus <span>contemporâneos</span></h2>
+  <div class="comparativo">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Escritor(a)</th>
+          <th>Gênero / Raça</th>
+          <th>Período</th>
+          <th>No cânone?</th>
+          <th>Fator diferencial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Antonieta de Barros</strong></td>
+          <td>Mulher negra</td>
+          <td>1901–1952</td>
+          <td class="no">Excluída</td>
+          <td>Negra + mulher + regional + crônica</td>
+        </tr>
+        <tr>
+          <td>Mário de Andrade</td>
+          <td>Homem (mestiço)</td>
+          <td>1893–1945</td>
+          <td class="yes">Canônico</td>
+          <td>São Paulo, rede modernista</td>
+        </tr>
+        <tr>
+          <td>Oswald de Andrade</td>
+          <td>Homem branco</td>
+          <td>1890–1954</td>
+          <td class="yes">Canônico</td>
+          <td>Elite paulistana</td>
+        </tr>
+        <tr>
+          <td>Rachel de Queiroz</td>
+          <td>Mulher branca</td>
+          <td>1910–2003</td>
+          <td class="yes">Canônica</td>
+          <td>Romance, reconhecimento nacional</td>
+        </tr>
+        <tr>
+          <td>Cecília Meireles</td>
+          <td>Mulher branca</td>
+          <td>1901–1964</td>
+          <td class="yes">Canônica</td>
+          <td>Poesia, Rio de Janeiro</td>
+        </tr>
+        <tr>
+          <td>Carolina Maria de Jesus</td>
+          <td>Mulher negra</td>
+          <td>1914–1977</td>
+          <td class="maybe">Tardio</td>
+          <td>Reconhecida décadas depois</td>
+        </tr>
+        <tr>
+          <td>Lima Barreto</td>
+          <td>Homem negro</td>
+          <td>1881–1922</td>
+          <td class="maybe">Tardio</td>
+          <td>Reincorporado anos depois</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RESGATE -->
+  <h2 class="section-title">O <span>Resgate Contemporâneo</span></h2>
+  <div class="resgate">
+    <div>
+      <h3>Ela está sendo redescoberta</h3>
+      <p>A partir dos anos 1990 e especialmente nas décadas de 2000 e 2010, pesquisadores, feministas negras e estudiosos de literatura periférica começaram a resgatar sistematicamente a obra e o legado de Antonieta de Barros.</p>
+      <p>O movimento por diversidade nos currículos escolares (impulsionado pela Lei 10.639/2003, que tornou obrigatório o ensino de história e cultura afro-brasileira) contribuiu para que figuras como Antonieta fossem incluídas em livros didáticos e planos de aula.</p>
+    </div>
+    <div>
+      <h3>Reconhecimentos recentes</h3>
+      <ul>
+        <li>Escolas públicas em SC e outros estados levam seu nome</li>
+        <li>Pesquisas acadêmicas sobre sua obra e trajetória se multiplicaram</li>
+        <li>Busto instalado na Assembleia Legislativa de SC</li>
+        <li>Referência em movimentos de mulheres negras brasileiras</li>
+        <li>Inclusão em materiais sobre representatividade na política</li>
+        <li>Reedições de <em>Farrapos de Ideias</em> por editoras independentes</li>
+        <li>Citada em debates sobre revisão do cânone literário nacional</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- REFLEXÃO FINAL -->
+  <div class="reflexao">
+    <h3>O silêncio foi uma escolha — o resgate também é</h3>
+    <p>Antonieta de Barros não ficou à margem do cânone literário por falta de talento ou relevância. Ela foi excluída porque o cânone literário brasileiro foi construído por um sistema que favorecia homens brancos, das elites, dos centros culturais. Reconhecer isso é o primeiro passo para construir uma literatura nacional verdadeiramente representativa de toda a diversidade do povo brasileiro. Estudar Antonieta é resistir ao esquecimento.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Antonieta de Barros<span>Trabalho escolar — Língua Portuguesa</span></div>
+  <div class="footer-links">
+    <a href="index.html">Início</a><a href="biografia.html">Biografia</a>
+    <a href="obras.html">Obras</a><a href="politica.html">Política</a><a href="canone.html">Cânone Literário</a>
+  </div>
+  <div class="footer-copy">Conteúdo educacional — pesquisa sobre literatura brasileira e representatividade</div>
+</footer>
+
+</body>
+</html>
